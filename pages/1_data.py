@@ -27,6 +27,16 @@ search_text = right.text_input("Contains")
 if search_text:
     df = search_records(conn, search_column, search_text)
 
+# Slider
+low = float(df["cases"].min())
+# finds the smallest number of cases
+high = float(df["cases"].max())
+# finds the highest number of cases
+chosen = st.slider("Cases range", low, high, (low, high))
+# makes a slider to chose a range of cases
+df = df[df["cases"].between(*chosen)]
+# filters the dataframe to keep cases within chosen frame
+
 # sort
 sort_column = st.selectbox("Sort by", df.columns)
 largest_first = st.checkbox("Largest first", value=True)
